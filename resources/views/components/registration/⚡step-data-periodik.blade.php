@@ -47,7 +47,7 @@ new class extends Component {
             'transportation' => __('transportasi'),
         ]);
 
-        $this->registration->applicant()->update($this->nullIfBlank($validated));
+        $this->registration->applicant->update($this->nullIfBlank($validated));
 
         $this->continueAfter(RegistrationStep::Periodic);
     }

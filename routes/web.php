@@ -16,6 +16,7 @@ Route::get('sekolah/{school}/gambar/{image}', SchoolImageController::class)->nam
 
 Route::livewire('hasil', 'pages::public.result-check')->name('result-check');
 Route::livewire('pengumuman', 'pages::public.announcement')->name('announcement');
+Route::livewire('bantuan', 'pages::public.help')->name('help');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', fn (Request $request): RedirectResponse => redirect()->route($request->user()->homeRoute()))

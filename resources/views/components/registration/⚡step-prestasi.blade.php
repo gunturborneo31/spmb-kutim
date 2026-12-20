@@ -50,7 +50,7 @@ new class extends Component {
             'category' => ['required', Rule::enum(AchievementCategory::class)],
             'rank' => ['required', 'integer', 'between:1,'.AchievementPoint::MAX_RANK],
             'year' => ['required', 'integer', 'between:'.(now()->year - 3).','.now()->year],
-            'certificate' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:'.config('spmb.upload_max_kilobytes')],
+            'certificate' => ApplicantFileStorage::rules(),
         ], attributes: [
             'name' => __('nama lomba/kegiatan'),
             'level' => __('tingkat'),
@@ -144,7 +144,17 @@ new class extends Component {
             <flux:input wire:model="year" type="number" :label="__('Tahun')" :placeholder="now()->year" />
         </div>
 
-        <flux:input type="file" wire:model="certificate" :label="__('Sertifikat (JPG/PNG/PDF, maks. 2 MB)')" accept="image/*,application/pdf" />
+        <flux:field>
+            <flux:label>{{ __('Sertifikat atau piagam') }}</flux:label>
+            <div class="flex flex-wrap items-center gap-3">
+                <x-registration.upload-button property="certificate" />
+                @if ($certificate)
+                    <span class="text-sm text-zinc-600 dark:text-zinc-300">{{ $certificate->getClientOriginalName() }}</span>
+                @endif
+            </div>
+            <flux:description>{{ __('Foto dari kamera HP atau PDF (maksimal :pdf MB).', ['pdf' => round(config('spmb.upload_max_kilobytes') / 1024, 1)]) }}</flux:description>
+            <flux:error name="certificate" />
+        </flux:field>
 
         <flux:button type="submit" icon="plus">{{ __('Tambahkan') }}</flux:button>
     </form>

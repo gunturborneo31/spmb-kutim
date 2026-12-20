@@ -59,6 +59,16 @@ class RegistrationPolicy
             && $user->canAccessSchool($registration->accepted_school_id);
     }
 
+    /**
+     * Give the applicant a new password, for parents who forgot theirs and
+     * have no email. School committees do this for applicants who chose
+     * their school; Dinas staff for everyone.
+     */
+    public function resetPassword(User $user, Registration $registration): bool
+    {
+        return $user->can('peserta.ubah') && $this->isInScope($user, $registration);
+    }
+
     private function isInScope(User $user, Registration $registration): bool
     {
         return $user->school_id === null

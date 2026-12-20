@@ -23,6 +23,7 @@
                     <a href="#cara" class="hidden min-h-11 items-center rounded-full px-4 text-base font-medium hover:bg-zinc-100 md:inline-flex dark:hover:bg-zinc-800">{{ __('Cara daftar') }}</a>
                     <a href="#dokumen" class="hidden min-h-11 items-center rounded-full px-4 text-base font-medium hover:bg-zinc-100 md:inline-flex dark:hover:bg-zinc-800">{{ __('Syarat') }}</a>
                     <a href="{{ route('result-check') }}" class="hidden min-h-11 items-center rounded-full px-4 text-base font-medium hover:bg-zinc-100 sm:inline-flex dark:hover:bg-zinc-800">{{ __('Cek hasil') }}</a>
+                    <a href="{{ route('help') }}" class="inline-flex min-h-11 items-center rounded-full px-4 text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">{{ __('Bantuan') }}</a>
                     <a href="{{ route('announcement') }}" class="hidden min-h-11 items-center rounded-full px-4 text-base font-medium hover:bg-zinc-100 sm:inline-flex dark:hover:bg-zinc-800">{{ __('Pengumuman') }}</a>
                     @auth
                         <a href="{{ route('dashboard') }}" class="inline-flex min-h-11 items-center rounded-full bg-brand-gradient px-5 text-base font-semibold text-accent-foreground shadow-glow">
@@ -196,7 +197,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-sidebar bg-sidebar-gradient p-8 text-white sm:p-10">
                     <div class="flex max-w-xl flex-col gap-1.5">
                         <h2 class="text-2xl font-extrabold sm:text-3xl">{{ __('Siap mendaftarkan anak Anda?') }}</h2>
-                        <p class="text-sidebar-text">{{ __('Ada kendala saat mendaftar? Hubungi panitia SPMB di sekolah.') }}</p>
+                        <p class="text-sidebar-text">{{ __('Ada kendala saat mendaftar?') }} <a href="{{ route('help') }}" class="font-semibold text-white underline underline-offset-4">{{ __('Lihat panduan & kontak panitia') }}</a></p>
                     </div>
                     <a href="{{ Route::has('register') && auth()->guest() ? route('register') : route('dashboard') }}" class="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-white px-7 text-lg font-bold text-sidebar hover:bg-zinc-100">
                         {{ auth()->guest() ? __('Mulai daftar') : __('Buka dashboard') }}

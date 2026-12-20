@@ -18,6 +18,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Help desk
+    |--------------------------------------------------------------------------
+    |
+    | Contacts shown on the help page and in the registration form. Leave a
+    | value empty to hide it. WhatsApp is written as 08… or 62….
+    |
+    */
+
+    'help' => [
+        'whatsapp' => env('SPMB_HELP_WHATSAPP'),
+        'phone' => env('SPMB_HELP_PHONE'),
+        'email' => env('SPMB_HELP_EMAIL'),
+        'hours' => env('SPMB_HELP_HOURS', 'Senin–Jumat, 08.00–15.00 WITA'),
+        'address' => env('SPMB_HELP_ADDRESS'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | School choices
     |--------------------------------------------------------------------------
     |
@@ -60,12 +78,17 @@ return [
     | Uploads
     |--------------------------------------------------------------------------
     |
-    | Applicant files are stored on the private disk above. Images wider or
-    | taller than max_image_dimension are scaled down and re-saved as JPEG.
+    | Applicant files are stored on the private disk above. Photos may be
+    | large because phone cameras take big pictures: the browser shrinks them
+    | before upload, and the server scales anything wider or taller than
+    | max_image_dimension down and re-saves it as JPEG. PDFs are stored as
+    | they are, so they keep a smaller limit.
     |
     */
 
-    'upload_max_kilobytes' => 2048,
+    'upload_max_kilobytes' => (int) env('SPMB_UPLOAD_MAX_PDF_KB', 2048),
+
+    'upload_max_image_kilobytes' => (int) env('SPMB_UPLOAD_MAX_IMAGE_KB', 10240),
 
     'max_image_dimension' => 1600,
 

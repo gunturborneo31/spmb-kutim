@@ -34,14 +34,14 @@ enum DocumentType: string
     public function hint(): string
     {
         return match ($this) {
-            self::FamilyCard => 'Diterbitkan paling lambat 1 tahun sebelum pendaftaran.',
+            self::FamilyCard => 'Seluruh halaman KK terlihat, termasuk tanggal terbit dan tanda tangan. Diterbitkan paling lambat 1 tahun sebelum pendaftaran.',
+            self::BirthCertificate => 'Halaman yang memuat nama dan tanggal lahir anak.',
             self::Photo => 'Latar merah atau biru, wajah terlihat jelas.',
             self::GraduationCertificate => 'Boleh menyusul jika belum terbit.',
             self::Report => 'Gabungkan halaman nilai semester 1–5 dalam satu PDF.',
             self::SocialAidCard => 'Wajib untuk jalur Afirmasi.',
             self::TransferLetter => 'Wajib untuk jalur Perpindahan.',
             self::DomicileLetter => 'Hanya jika alamat KK berbeda dengan tempat tinggal.',
-            default => '',
         };
     }
 

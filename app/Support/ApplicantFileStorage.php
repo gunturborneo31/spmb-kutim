@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Registration;
+use Closure;
 use GdImage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -15,6 +16,36 @@ use Illuminate\Support\Str;
  */
 class ApplicantFileStorage
 {
+    /**
+     * Validation rules for an applicant upload. Photos may be large because
+     * they are scaled down on save; PDFs are kept as they are, so they have
+     * a smaller limit.
+     *
+     * @return list<mixed>
+     */
+    public static function rules(): array
+    {
+        return [
+            'required',
+            'file',
+            'mimes:jpg,jpeg,png,webp,pdf',
+            function (string $attribute, mixed $value, Closure $fail): void {
+                if (! $value instanceof UploadedFile) {
+                    return;
+                }
+
+                $isPdf = $value->getMimeType() === 'application/pdf';
+                $maxKilobytes = (int) config($isPdf ? 'spmb.upload_max_kilobytes' : 'spmb.upload_max_image_kilobytes');
+
+                if ($value->getSize() > $maxKilobytes * 1024) {
+                    $fail(__($isPdf ? 'File PDF maksimal :size MB. Coba unggah foto berkasnya saja.' : 'Foto maksimal :size MB.', [
+                        'size' => round($maxKilobytes / 1024, 1),
+                    ]));
+                }
+            },
+        ];
+    }
+
     /**
      * @return array{path: string, mime: string, size: int, original_name: string}
      */

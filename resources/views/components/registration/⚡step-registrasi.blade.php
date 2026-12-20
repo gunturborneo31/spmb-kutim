@@ -78,7 +78,7 @@ new class extends Component {
         ]);
 
         $this->registration->update(['origin_school_id' => $validated['origin_school_id']]);
-        $this->registration->applicant()->update([
+        $this->registration->applicant->update([
             'nik' => $validated['nik'],
             'family_card_number' => $validated['family_card_number'],
         ]);

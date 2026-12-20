@@ -15,9 +15,10 @@
                         <span class="block text-sm text-zinc-500 dark:text-zinc-400">{{ __('SMP se-Kabupaten :regency', ['regency' => config('spmb.regency')]) }}</span>
                     </span>
                 </a>
-                <nav class="flex items-center gap-1 text-base font-medium">
+                <nav class="flex flex-wrap items-center gap-1 text-base font-medium">
                     <a href="{{ route('result-check') }}" class="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-zinc-100 dark:hover:bg-zinc-800">{{ __('Cek hasil') }}</a>
                     <a href="{{ route('announcement') }}" class="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-zinc-100 dark:hover:bg-zinc-800">{{ __('Pengumuman') }}</a>
+                    <a href="{{ route('help') }}" class="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-zinc-100 dark:hover:bg-zinc-800">{{ __('Bantuan') }}</a>
                     <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center rounded-full border border-zinc-300 px-5 font-semibold hover:border-accent dark:border-zinc-600">{{ __('Masuk') }}</a>
                 </nav>
             </div>

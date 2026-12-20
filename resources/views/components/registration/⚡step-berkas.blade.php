@@ -40,7 +40,7 @@ new class extends Component {
         abort_if($documentType === null || ! in_array($documentType, DocumentType::forPath($this->registration->pathType()), true), 422);
 
         $this->validate([
-            "uploads.{$type}" => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:'.config('spmb.upload_max_kilobytes')],
+            "uploads.{$type}" => ApplicantFileStorage::rules(),
         ], attributes: ["uploads.{$type}" => $documentType->label()]);
 
         $stored = app(ApplicantFileStorage::class)->store($this->uploads[$type], $this->registration, 'berkas');
@@ -84,8 +84,10 @@ new class extends Component {
 <form wire:submit="save" class="space-y-6">
     <div>
         <flux:heading size="lg">{{ __('Unggah berkas') }}</flux:heading>
-        <flux:text class="mt-1">{{ __('JPG, PNG, atau PDF, maksimal 2 MB per file. Foto dari HP otomatis diperkecil. Berkas tersimpan begitu selesai diunggah.') }}</flux:text>
+        <flux:text class="mt-1">{{ __('Boleh foto langsung dari kamera HP atau file PDF (maksimal :pdf MB). Foto otomatis diperkecil sebelum dikirim, jadi hemat kuota. Berkas tersimpan begitu selesai diunggah.', ['pdf' => round(config('spmb.upload_max_kilobytes') / 1024, 1)]) }}</flux:text>
     </div>
+
+    <x-registration.photo-tips />
 
     @php($required = \App\Enums\DocumentType::requiredFor($registration->pathType()))
 
@@ -121,18 +123,13 @@ new class extends Component {
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 px-3 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-700">
-                            <flux:icon.arrow-up-tray variant="mini" class="size-4" />
-                            {{ $document ? __('Ganti') : __('Pilih file') }}
-                            <input type="file" class="sr-only" wire:model="uploads.{{ $documentType->value }}" accept="image/jpeg,image/png,image/webp,application/pdf">
-                        </label>
+                        <x-registration.upload-button :property="'uploads.'.$documentType->value" :label="$document ? __('Ganti') : __('Foto / pilih file')" />
                         @if ($document)
                             <flux:button size="sm" variant="ghost" icon="trash" wire:click="remove('{{ $documentType->value }}')" wire:confirm="{{ __('Hapus berkas ini?') }}" :aria-label="__('Hapus')" />
                         @endif
                     </div>
                 </div>
 
-                <div wire:loading wire:target="uploads.{{ $documentType->value }}" class="mt-2 text-sm text-accent">{{ __('Mengunggah…') }}</div>
                 <flux:error name="uploads.{{ $documentType->value }}" />
             </li>
         @endforeach

@@ -72,7 +72,7 @@ new class extends Component {
             'religion' => __('agama'),
         ]);
 
-        $this->registration->applicant()->update($this->nullIfBlank([
+        $this->registration->applicant->update($this->nullIfBlank([
             ...$validated,
             'kip_number' => $this->has_kip ? $validated['kip_number'] : null,
             'pkh_kps_number' => $this->has_pkh_kps ? $validated['pkh_kps_number'] : null,

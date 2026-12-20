@@ -95,7 +95,11 @@ new #[Title('Formulir Pendaftaran')] class extends Component {
 
         <div>
             <flux:heading size="xl" level="1" class="text-2xl! font-extrabold! sm:text-3xl!">{{ __('Formulir Pendaftaran') }}</flux:heading>
-            <flux:text class="mt-1 text-base">{{ __('SPMB :year · Data tersimpan otomatis setiap kali Anda menekan "Simpan & lanjut".', ['year' => $this->registration->academicYear->name]) }}</flux:text>
+            <flux:text class="mt-1 text-base">{{ __('SPMB :year · Data terkirim ke panitia setiap kali Anda menekan "Simpan & lanjut". Isian yang belum disimpan diingat di perangkat ini, jadi tidak hilang bila sinyal putus.', ['year' => $this->registration->academicYear->name]) }}</flux:text>
+            <flux:link :href="route('help')" class="mt-2 inline-flex items-center gap-1 text-sm font-medium">
+                <flux:icon.lifebuoy variant="micro" />
+                {{ __('Butuh bantuan? Panduan & kontak panitia') }}
+            </flux:link>
         </div>
 
         @if ($this->registration->status === \App\Enums\RegistrationStatus::NeedsRevision && $this->registration->revision_note)

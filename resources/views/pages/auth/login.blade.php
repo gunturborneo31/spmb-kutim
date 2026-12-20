@@ -42,6 +42,7 @@
 
             <flux:text class="-mt-3 text-sm">
                 {{ __('Lupa kata sandi dan tidak memakai email? Datang ke posko SPMB atau hubungi panitia sekolah untuk mengatur ulang kata sandi.') }}
+                <flux:link :href="route('help')">{{ __('Lihat kontak panitia') }}</flux:link>
             </flux:text>
 
             <!-- Remember Me -->

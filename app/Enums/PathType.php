@@ -23,6 +23,19 @@ enum PathType: string
     }
 
     /**
+     * Who the path is for, in plain words for parents.
+     */
+    public function description(): string
+    {
+        return match ($this) {
+            self::Domicile => 'Untuk semua calon siswa. Diutamakan yang tinggal di desa zona sekolah atau paling dekat dengan sekolah.',
+            self::Affirmation => 'Untuk siswa dari keluarga kurang mampu yang memiliki kartu KIP, PKH, atau KKS.',
+            self::Transfer => 'Untuk siswa yang orang tua/walinya pindah tugas kerja, dibuktikan dengan surat penugasan.',
+            self::Achievement => 'Untuk siswa dengan nilai rapor tinggi atau sertifikat juara lomba akademik maupun non-akademik.',
+        };
+    }
+
+    /**
      * Tailwind background class for badges and dots (see resources/css/app.css).
      */
     public function colorClass(): string

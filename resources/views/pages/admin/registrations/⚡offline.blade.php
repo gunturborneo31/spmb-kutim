@@ -46,7 +46,7 @@ new #[Title('Pendaftaran Luring')] class extends Component {
             'birth_date' => ['required', 'date', 'before:today', 'after:'.now()->subYears(20)->toDateString()],
             'phone' => ['nullable', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'],
         ], [
-            'nisn.unique' => __('NISN ini sudah punya akun. Cari di Data Peserta atau atur ulang kata sandinya di menu Pengguna.'),
+            'nisn.unique' => __('NISN ini sudah punya akun. Cari di Data Peserta, lalu atur ulang kata sandinya bila lupa.'),
         ], ['nisn' => 'NISN', 'birth_date' => __('tanggal lahir'), 'phone' => __('nomor HP')]);
 
         $password = Str::password(8, symbols: false);

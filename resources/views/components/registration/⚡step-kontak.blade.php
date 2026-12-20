@@ -131,7 +131,7 @@ new class extends Component {
 
         $village = $this->villageOptions->firstWhere('id', (int) $validated['village_id']);
 
-        $this->registration->applicant()->update($this->nullIfBlank([
+        $this->registration->applicant->update($this->nullIfBlank([
             ...collect($validated)->except(['latitude', 'longitude', 'village_id'])->all(),
             'village' => $village?->name ?? $validated['village'],
             'village_id' => $village?->id,
@@ -197,7 +197,11 @@ new class extends Component {
             })"
             class="mt-3 space-y-2"
         >
-            <div x-ref="map" class="h-72 w-full overflow-hidden rounded-xl border border-zinc-200 sm:h-96 dark:border-zinc-700"></div>
+            <div class="relative">
+                <div x-ref="map" class="h-72 w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 sm:h-96 dark:border-zinc-700 dark:bg-zinc-900"></div>
+                <p x-show="loading" class="absolute inset-0 flex items-center justify-center text-sm text-zinc-500">{{ __('Memuat peta…') }}</p>
+                <p x-show="failed" x-cloak class="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-red-600 dark:text-red-400">{{ __('Peta gagal dimuat. Periksa sinyal internet, lalu muat ulang halaman.') }}</p>
+            </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <button type="button" x-on:click="useMyLocation" class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-200 px-3 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-700">
                     <flux:icon.map-pin variant="mini" class="size-4" />
@@ -211,5 +215,5 @@ new class extends Component {
 
     </div>
 
-    <x-registration.step-actions :previous="$this->previousStepUrl(\App\Enums\RegistrationStep::Contact)" />
+    <x-registration.step-actions :previous="$this->previousStepUrl(\App\Enums\RegistrationStep::Contact)" :draft-fields="['latitude', 'longitude']" />
 </form>

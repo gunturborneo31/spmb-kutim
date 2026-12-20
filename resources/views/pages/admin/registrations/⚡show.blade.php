@@ -4,6 +4,7 @@ use App\Enums\DocumentStatus;
 use App\Models\AchievementPoint;
 use App\Models\Registration;
 use Flux\Flux;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
@@ -19,6 +20,9 @@ new #[Title('Detail Peserta')] class extends Component {
     public string $test_score = '';
 
     public string $interview_score = '';
+
+    /** New applicant password, shown once after a reset. */
+    public ?string $newPassword = null;
 
     /** @var array<int, string> Document notes keyed by document id. */
     public array $documentNotes = [];
@@ -101,6 +105,22 @@ new #[Title('Detail Peserta')] class extends Component {
         unset($this->registration);
     }
 
+    public function resetPassword(): void
+    {
+        $this->authorize('resetPassword', $this->registration);
+
+        $password = Str::password(8, symbols: false);
+        $applicantUser = $this->registration->user;
+        $applicantUser->forceFill(['password' => $password])->save();
+
+        activity('pengguna')
+            ->performedOn($applicantUser)
+            ->event('password_reset')
+            ->log('Kata sandi pendaftar diatur ulang');
+
+        $this->newPassword = $password;
+    }
+
     public function saveScores(): void
     {
         $this->authorize('assess', $this->registration);
@@ -139,6 +159,9 @@ new #[Title('Detail Peserta')] class extends Component {
 
         <div class="flex flex-wrap gap-2">
             <flux:button icon="printer" :href="route('admin.registrations.proof', $registration)" target="_blank">{{ __('Bukti') }}</flux:button>
+            @can('resetPassword', $registration)
+                <flux:button icon="key" wire:click="resetPassword" wire:confirm="{{ __('Buat kata sandi baru untuk pendaftar ini? Kata sandi lama tidak bisa dipakai lagi. Pastikan yang meminta benar orang tua/wali pendaftar.') }}">{{ __('Atur ulang kata sandi') }}</flux:button>
+            @endcan
             @if ($canVerify)
                 <flux:modal.trigger name="revision-form">
                     <flux:button icon="arrow-uturn-left">{{ __('Minta perbaikan') }}</flux:button>
@@ -149,6 +172,15 @@ new #[Title('Detail Peserta')] class extends Component {
             @endif
         </div>
     </div>
+
+    @if ($newPassword)
+        <flux:callout variant="warning" icon="key" :heading="__('Kata sandi baru')">
+            <flux:callout.text>
+                {{ __('Berikan kepada orang tua/wali. Kata sandi ini hanya ditampilkan sekali.') }}
+                <span class="mt-2 block font-mono text-base">NISN: {{ $registration->user->nisn }}<br>{{ __('Kata sandi') }}: {{ $newPassword }}</span>
+            </flux:callout.text>
+        </flux:callout>
+    @endif
 
     @if ($registration->verified_at)
         <flux:callout variant="success" icon="check-badge" :heading="__('Diverifikasi :date oleh :name', ['date' => $registration->verified_at->translatedFormat('d F Y H:i'), 'name' => $registration->verifier?->name])" />

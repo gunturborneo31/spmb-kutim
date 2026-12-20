@@ -6,6 +6,7 @@ use App\Models\AcademicYear;
 use App\Models\Registration;
 use App\Models\School;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -121,4 +122,24 @@ test('statistics of school staff only count their school', function () {
         ->assertSet('statusCounts', [RegistrationStatus::Submitted->value => 1])
         ->assertSee($this->school->name)
         ->assertDontSee($this->otherSchool->name);
+});
+
+test('the school committee resets the password of an applicant who chose their school', function () {
+    $registration = Registration::factory()->for($this->academicYear)->submitted()->choosing($this->otherSchool, $this->school)->create();
+    $this->actingAs(schoolStaff(Role::AdminSpmb, $this->school));
+
+    $component = Livewire::test('pages::admin.registrations.show', ['registration' => $registration])
+        ->call('resetPassword')
+        ->assertHasNoErrors();
+
+    expect(Hash::check($component->get('newPassword'), $registration->user->refresh()->password))->toBeTrue();
+});
+
+test('verifiers can not reset an applicant password', function () {
+    $registration = Registration::factory()->for($this->academicYear)->submitted()->choosing($this->school)->create();
+    $this->actingAs(schoolStaff(Role::Verifier, $this->school));
+
+    Livewire::test('pages::admin.registrations.show', ['registration' => $registration])
+        ->call('resetPassword')
+        ->assertForbidden();
 });
