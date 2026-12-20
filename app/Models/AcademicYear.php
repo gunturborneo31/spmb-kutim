@@ -4,13 +4,13 @@ namespace App\Models;
 
 use App\Enums\AdmissionStage;
 use App\Enums\PathType;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\AcademicYearFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
@@ -22,16 +22,16 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property int $id
  * @property string $name
  * @property int $total_quota
- * @property Carbon $registration_starts_on
- * @property Carbon $registration_ends_on
- * @property Carbon $selection_starts_on
- * @property Carbon $selection_ends_on
- * @property Carbon $announcement_on
- * @property Carbon $re_registration_starts_on
- * @property Carbon $re_registration_ends_on
+ * @property CarbonImmutable $registration_starts_on
+ * @property CarbonImmutable $registration_ends_on
+ * @property CarbonImmutable $selection_starts_on
+ * @property CarbonImmutable $selection_ends_on
+ * @property CarbonImmutable $announcement_on
+ * @property CarbonImmutable $re_registration_starts_on
+ * @property CarbonImmutable $re_registration_ends_on
  * @property bool $is_active
- * @property Carbon|null $selection_ran_at
- * @property Carbon|null $results_published_at
+ * @property CarbonImmutable|null $selection_ran_at
+ * @property CarbonImmutable|null $results_published_at
  */
 #[Fillable([
     'name', 'total_quota',

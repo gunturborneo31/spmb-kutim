@@ -60,7 +60,7 @@ test('a semicolon CSV from Excel is imported, updating existing schools and skip
         ->and(OriginSchool::firstWhere('npsn', '30400001')->name)->toBe('SD Negeri 001 Bengalon')
         ->and(OriginSchool::firstWhere('npsn', '30400002')->status)->toBe(SchoolStatus::Private)
         ->and(Activity::where('event', 'imported')->sole()->properties->only(['imported', 'skipped'])->all())
-        ->toBe(['imported' => 2, 'skipped' => 2]);
+        ->toEqual(['imported' => 2, 'skipped' => 2]);
 });
 
 test('importing requires a CSV file', function () {

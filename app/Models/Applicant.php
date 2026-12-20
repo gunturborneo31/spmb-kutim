@@ -4,10 +4,10 @@ namespace App\Models;
 
 use App\Enums\Gender;
 use App\Enums\Religion;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Applicant biodata ("peserta_biodata"), one per registration.
@@ -20,7 +20,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property Gender|null $gender
  * @property string|null $birth_place
- * @property Carbon|null $birth_date
+ * @property CarbonImmutable|null $birth_date
  * @property Religion|null $religion
  * @property string|null $address
  * @property string|null $rt

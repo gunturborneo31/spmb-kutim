@@ -9,6 +9,7 @@ use App\Enums\RegistrationChannel;
 use App\Enums\RegistrationStatus;
 use App\Enums\RegistrationStep;
 use App\Support\Geo;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\RegistrationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -19,7 +20,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -41,12 +41,12 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $test_score
  * @property string|null $interview_score
  * @property string|null $revision_note
- * @property Carbon|null $submitted_at
- * @property Carbon|null $verified_at
+ * @property CarbonImmutable|null $submitted_at
+ * @property CarbonImmutable|null $verified_at
  * @property int|null $verified_by
  * @property int|null $accepted_school_id
- * @property Carbon|null $re_registered_at
- * @property Carbon|null $withdrawn_at
+ * @property CarbonImmutable|null $re_registered_at
+ * @property CarbonImmutable|null $withdrawn_at
  * @property-read User $user
  * @property-read User|null $verifier
  * @property-read School|null $acceptedSchool
@@ -460,17 +460,27 @@ class Registration extends Model
     }
 
     /**
-     * Next number for a year and channel, e.g. 2027-01-0042.
+     * Next number for a year and channel, e.g. 2027-01-0042 (past 9999 it grows to 2027-01-10000).
+     *
+     * Call it inside a transaction: the academic year row is locked so that
+     * simultaneous submissions queue up instead of taking the same number.
+     * The last number is read with a lock too, because a plain read in MySQL
+     * would see the transaction's older snapshot and miss numbers issued while
+     * it waited. Numbers are ordered by length first because they are stored as text.
      */
     public static function nextRegistrationNumber(AcademicYear $academicYear, RegistrationChannel $channel): string
     {
         $prefix = substr($academicYear->name, 0, 4).'-'.$channel->code().'-';
 
+        AcademicYear::query()->whereKey($academicYear->id)->lockForUpdate()->value('id');
+
         $last = static::query()
             ->where('academic_year_id', $academicYear->id)
             ->where('registration_number', 'like', $prefix.'%')
+            ->orderByRaw('LENGTH(registration_number) DESC')
+            ->orderByDesc('registration_number')
             ->lockForUpdate()
-            ->max('registration_number');
+            ->value('registration_number');
 
         $sequence = $last === null ? 1 : ((int) substr((string) $last, strlen($prefix))) + 1;
 

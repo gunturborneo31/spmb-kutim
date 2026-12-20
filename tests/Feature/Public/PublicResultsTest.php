@@ -71,3 +71,20 @@ test('the registration slip QR link opens the result check page', function () {
         ->assertOk()
         ->assertSee($this->registration->registration_number);
 });
+
+test('guessing birth dates is stopped after ten tries a minute', function () {
+    $check = fn (string $birthDate) => Livewire::test('pages::public.result-check')
+        ->set('registrationNumber', $this->registration->registration_number)
+        ->set('birth_date', $birthDate)
+        ->call('check');
+
+    foreach (range(1, 10) as $day) {
+        $check(sprintf('2015-01-%02d', $day))->assertHasErrors('registrationNumber');
+    }
+
+    $check('2015-03-04')->assertDontSee('Ahmad Fauzi Rahman')->assertSee('Terlalu banyak percobaan');
+
+    $this->travel(61)->seconds();
+
+    $check('2015-03-04')->assertHasNoErrors()->assertSee('Ahmad Fauzi Rahman');
+});

@@ -105,7 +105,7 @@ test('editing a user keeps the password when left empty and logs the role change
     $activity = Activity::query()->where('event', 'role_changed')->sole();
 
     expect($activity->subject->is($user))->toBeTrue()
-        ->and($activity->properties->only(['old', 'new'])->all())->toBe([
+        ->and($activity->properties->only(['old', 'new'])->all())->toEqual([
             'old' => Role::Verifier->value,
             'new' => Role::Assessor->value,
         ]);

@@ -12,12 +12,13 @@ class AcademicYearFactory extends Factory
 {
     /**
      * Define the model's default state. Registration opens on 23 June of the year.
+     * Years stay before 2038 because MySQL TIMESTAMP columns end on 2038-01-19.
      *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
-        $year = fake()->unique()->numberBetween(2027, 2090);
+        $year = fake()->unique()->numberBetween(2027, 2036);
         $opens = now()->setDate($year, 6, 23)->startOfDay();
 
         return [
