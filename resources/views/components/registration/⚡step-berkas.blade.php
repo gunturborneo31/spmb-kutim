@@ -113,7 +113,7 @@ new class extends Component {
                         @endif
                         @if ($document)
                             <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                                <flux:link :href="route('registration-files.document', $document)" target="_blank">{{ $document->original_name }}</flux:link>
+                                <x-file-preview-link :href="route('registration-files.document', $document)" :is-image="$document->isImage()" :title="$documentType->label()">{{ $document->original_name }}</x-file-preview-link>
                                 <span class="text-zinc-500">{{ number_format($document->size / 1024, 0, ',', '.') }} KB</span>
                                 @if ($document->note)
                                     <span class="text-warning">{{ $document->note }}</span>

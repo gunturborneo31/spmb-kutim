@@ -237,7 +237,7 @@ new #[Title('Detail Peserta')] class extends Component {
                     @forelse ($registration->documents as $document)
                         <div wire:key="document-{{ $document->id }}" class="flex flex-col gap-2 py-3 sm:flex-row sm:items-center">
                             <div class="min-w-0 flex-1">
-                                <flux:link :href="route('registration-files.document', $document)" target="_blank" class="font-medium">{{ $document->type->label() }}</flux:link>
+                                <x-file-preview-link :href="route('registration-files.document', $document)" :is-image="$document->isImage()" class="font-medium">{{ $document->type->label() }}</x-file-preview-link>
                                 <div class="text-xs text-zinc-500">{{ $document->original_name }}</div>
                             </div>
                             @if ($canVerify)
@@ -269,7 +269,7 @@ new #[Title('Detail Peserta')] class extends Component {
                         @foreach ($registration->achievements as $achievement)
                             <div wire:key="achievement-{{ $achievement->id }}" class="flex flex-wrap items-center gap-3 py-3">
                                 <div class="min-w-0 flex-1">
-                                    <flux:link :href="route('registration-files.achievement', $achievement)" target="_blank" class="font-medium">{{ $achievement->name }}</flux:link>
+                                    <x-file-preview-link :href="route('registration-files.achievement', $achievement)" :is-image="$achievement->isImage()" class="font-medium">{{ $achievement->name }}</x-file-preview-link>
                                     <div class="text-xs text-zinc-500">{{ $achievement->level->label() }} · {{ $achievement->category->label() }} · {{ __('Juara :rank', ['rank' => $achievement->rank]) }} · {{ $achievement->year }}</div>
                                 </div>
                                 @if ($achievement->is_approved === true)

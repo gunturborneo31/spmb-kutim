@@ -45,4 +45,12 @@ class RegistrationAchievement extends Model
     {
         return $this->belongsTo(Registration::class);
     }
+
+    /**
+     * Certificates are stored under a name whose extension is guessed from the file contents.
+     */
+    public function isImage(): bool
+    {
+        return in_array(strtolower(pathinfo($this->certificate_path, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'webp'], true);
+    }
 }

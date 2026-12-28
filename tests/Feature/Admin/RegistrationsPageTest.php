@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\DocumentType;
 use App\Enums\RegistrationStatus;
 use App\Enums\Role;
 use App\Models\AcademicYear;
@@ -142,4 +143,19 @@ test('verifiers can not reset an applicant password', function () {
     Livewire::test('pages::admin.registrations.show', ['registration' => $registration])
         ->call('resetPassword')
         ->assertForbidden();
+});
+
+test('image files open in a preview popup while pdf files open in a new tab', function () {
+    $registration = Registration::factory()->for($this->academicYear)->submitted()->choosing($this->school)->create();
+    $photo = $registration->documents()->create(['type' => DocumentType::Photo, 'path' => 'pendaftaran/foto.jpg', 'original_name' => 'foto.jpg', 'mime' => 'image/jpeg', 'size' => 10]);
+    $familyCard = $registration->documents()->create(['type' => DocumentType::FamilyCard, 'path' => 'pendaftaran/kk.pdf', 'original_name' => 'kk.pdf', 'mime' => 'application/pdf', 'size' => 10]);
+    $this->actingAs(schoolStaff(Role::Verifier, $this->school));
+
+    $photoUrl = route('registration-files.document', $photo);
+
+    Livewire::test('pages::admin.registrations.show', ['registration' => $registration])
+        ->assertSeeHtml('file-preview-'.md5($photoUrl))
+        ->assertSeeHtml(e($photoUrl.'?unduh=1'))
+        ->assertSee('Buka di tab baru')
+        ->assertDontSeeHtml('file-preview-'.md5(route('registration-files.document', $familyCard)));
 });

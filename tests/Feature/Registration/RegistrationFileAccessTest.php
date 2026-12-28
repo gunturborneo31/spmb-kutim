@@ -32,7 +32,15 @@ test('applicants can download their own files', function () {
     $this->actingAs($this->registration->user)
         ->get($this->url)
         ->assertOk()
-        ->assertHeader('Cache-Control', 'no-store, private');
+        ->assertHeader('Cache-Control', 'no-store, private')
+        ->assertHeader('Content-Disposition', 'inline; filename=kk.pdf');
+});
+
+test('files are sent as a download under their original name when asked', function () {
+    $this->actingAs($this->registration->user)
+        ->get(route('registration-files.document', [$this->document, 'unduh' => 1]))
+        ->assertOk()
+        ->assertDownload('kk.pdf');
 });
 
 test('guests and other applicants can not download an applicant file', function () {

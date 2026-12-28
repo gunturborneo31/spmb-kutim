@@ -113,7 +113,7 @@ new class extends Component {
                         <div class="text-sm text-zinc-500">
                             {{ __('Juara :rank', ['rank' => $achievement->rank]) }} · {{ $achievement->level->label() }} · {{ $achievement->category->label() }} · {{ $achievement->year }}
                         </div>
-                        <flux:link :href="route('registration-files.achievement', $achievement)" target="_blank" class="text-sm">{{ __('Lihat sertifikat') }}</flux:link>
+                        <x-file-preview-link :href="route('registration-files.achievement', $achievement)" :is-image="$achievement->isImage()" :title="$achievement->name" class="text-sm">{{ __('Lihat sertifikat') }}</x-file-preview-link>
                     </div>
                     <flux:button size="sm" variant="ghost" icon="trash" wire:click="remove({{ $achievement->id }})" wire:confirm="{{ __('Hapus prestasi ini?') }}" :aria-label="__('Hapus')" />
                 </li>
