@@ -12,4 +12,10 @@
 @fonts
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
+{{-- Light is the default theme; dark only applies when the user picks it in Settings → Appearance. --}}
+<script>
+    if (! window.localStorage.getItem('flux.appearance')) {
+        window.localStorage.setItem('flux.appearance', 'light');
+    }
+</script>
 @fluxAppearance
