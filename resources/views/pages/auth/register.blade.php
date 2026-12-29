@@ -5,7 +5,7 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6" x-data="{ password: '', password_confirmation: '' }">
             @csrf
             <flux:input
                 name="nisn"
@@ -68,7 +68,8 @@
                 required
                 autocomplete="new-password"
                 :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
+                x-model="password"
+                passwordrules="minlength: 8; required: lower, upper; required: digit;"
                 viewable
             />
 
@@ -80,9 +81,12 @@
                 required
                 autocomplete="new-password"
                 :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
+                x-model="password_confirmation"
+                passwordrules="minlength: 8; required: lower, upper; required: digit;"
                 viewable
             />
+
+            <x-password-requirements class="-mt-3" />
 
             <div class="flex items-center justify-end">
                 <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">

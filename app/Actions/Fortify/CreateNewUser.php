@@ -29,7 +29,7 @@ class CreateNewUser implements CreatesNewUsers
             'nisn' => ['required', 'digits:10', Rule::unique(User::class)],
             'birth_date' => ['required', 'date', 'before:today', 'after:'.now()->subYears(20)->toDateString()],
             'phone' => ['required', 'string', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'],
-            'password' => $this->passwordRules(),
+            'password' => $this->passwordRules(forApplicant: true),
         ], [
             'nisn.unique' => __('NISN ini sudah terdaftar. Silakan masuk dengan akun yang sudah ada.'),
             'phone.regex' => __('Nomor HP harus diawali 08 dan berisi 10–14 angka.'),
